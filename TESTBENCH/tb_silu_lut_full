@@ -1,0 +1,61 @@
+`timescale 1ns/1ps
+
+module tb_silu_lut_full;
+
+    reg signed [15:0] x_in;
+    wire signed [15:0] y_out;
+
+    reg [15:0] test_inputs [0:1000];
+    reg [15:0] expected_outputs [0:1000];
+
+    integer i;
+    integer errors;
+    integer difference;
+    integer max_error;
+
+    silu_lut dut (
+        .x_in(x_in),
+        .y_out(y_out)
+    );
+
+    initial begin
+        $readmemh("silu_test_inputs.mem", test_inputs);
+        $readmemh("silu_test_expected.mem", expected_outputs);
+
+        errors = 0;
+        max_error = 0;
+
+        $display("FULL SiLU LUT RTL VERIFICATION");
+        $display("------------------------------");
+
+        for (i = 0; i < 1001; i = i + 1) begin
+            x_in = test_inputs[i];
+            #1;
+
+            difference = $signed(y_out)
+                       - $signed(expected_outputs[i]);
+
+            if (difference < 0)
+                difference = -difference;
+
+            if (difference > max_error)
+                max_error = difference;
+
+            if (difference > 0) begin
+                errors = errors + 1;
+            end
+        end
+
+        $display("Total test vectors: 1001");
+        $display("Maximum error (LSB): %0d", max_error);
+        $display("Failed vectors: %0d", errors);
+
+        if (errors == 0)
+            $display("ALL 1001 RTL TESTS PASSED");
+        else
+            $display("RTL VERIFICATION FAILED");
+
+        $finish;
+    end
+
+endmodule
