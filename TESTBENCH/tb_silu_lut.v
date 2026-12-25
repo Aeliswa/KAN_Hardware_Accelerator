@@ -19,15 +19,15 @@ module tb_silu_lut;
         errors = 0;
 
         // Expected Q4.12 SiLU values
-        expected[0] = -295;  // -4.0
-        expected[1] = -278;  // -3.0
-        expected[2] = -194;  // -2.0
-        expected[3] = -111;  // -1.0
-        expected[4] = 0;     //  0.0
-        expected[5] = 2989;  //  1.0
-        expected[6] = 7175;  //  2.0
-        expected[7] = 11933; //  3.0
-        expected[8] = 16201; //  4.0
+        expected[0] = -295;   // -4.0
+expected[1] = -583;   // -3.0
+expected[2] = -977;   // -2.0
+expected[3] = -1102;  // -1.0
+expected[4] = 0;      //  0.0
+expected[5] = 2994;   //  1.0
+expected[6] = 7215;   //  2.0
+expected[7] = 11705;  //  3.0
+expected[8] = 16089;  //  4.0
 
         $display("SiLU LUT RTL Verification");
         $display("-------------------------");
